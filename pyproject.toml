@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resflow-esmda"
+version = "2.5.0"
+description = "Synthetic waterflood simulation, localized ES-MDA and constrained Mean-CVaR optimization"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.26", "matplotlib>=3.8"]
+
+[project.scripts]
+resflow-workbench = "resflow.web_app:main"
+
+[tool.setuptools]
+packages = ["resflow"]
+
+[tool.setuptools.package-data]
+resflow = ["workbench.html"]
