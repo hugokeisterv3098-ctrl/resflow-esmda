@@ -10,9 +10,9 @@ from matplotlib.patches import Patch
 from matplotlib.ticker import MaxNLocator
 import numpy as np
 
-INK, MUTED, GRID = "#102e45", "#50687c", "#dbe5ec"
-BLUE, TEAL, RED, GREY = "#1564ba", "#007c76", "#c74b29", "#7b8694"
-HEAT = LinearSegmentedColormap.from_list("sand", ["#163b62","#147986","#79bca4","#f5e3a2","#eb9c49","#b44331"])
+INK, MUTED, GRID = "#1f1f1f", "#555555", "#d9d9d9"
+BLUE, TEAL, RED, GREY = "#004488", "#117733", "#bb5566", "#777777"
+HEAT = "RdYlBu_r"
 FILES = ("fig1_buckley_leverett_validation.png","fig2_esmda_permeability_inversion.png",
          "fig3_history_matching_forecast.png","fig4_waterflood_npv_optimization.png",
          "fig5_polymer_eor_economics.png","fig6_3d_multilayer_crossflow.png")
@@ -20,18 +20,17 @@ FILES = ("fig1_buckley_leverett_validation.png","fig2_esmda_permeability_inversi
 
 def _page(num, title, caption, height=7.8, width=12):
     fig = plt.figure(figsize=(width,height), facecolor="white")
-    fig.text(.055,.954, f"RESFLOW   /   {num:02d}", color=TEAL, weight="bold", fontsize=10, va="top")
-    fig.text(.055,.91,title,fontsize=20,weight="bold",va="top")
-    fig.text(.055,.032,caption,fontsize=9,color=MUTED,va="bottom")
+    fig.text(.055,.948, f"Figure {num}. {title}", fontsize=14.5, weight="semibold", color=INK, va="top")
+    fig.text(.055,.028,caption,fontsize=8.5,color=MUTED,va="bottom")
     return fig
 
 
 def _axis(fig, box, title):
     ax = fig.add_axes(box)
-    ax.set_title(title, loc="left", pad=10, weight="bold", fontsize=11)
+    ax.set_title(title, loc="left", pad=8, weight="semibold", fontsize=10.5)
     ax.set_axisbelow(True)
-    ax.grid(axis="y", color=GRID, lw=.75)
-    ax.spines[["top","right"]].set_visible(False)
+    ax.grid(True, ls=":", color=GRID, lw=.7)
+    ax.spines[["top","right"]].set_visible(True)
     return ax
 
 
@@ -325,10 +324,12 @@ def render(data, directory):
     directory = Path(directory)
     directory.mkdir(parents=True,exist_ok=True)
     paths = []
-    with mpl.rc_context({"font.family":"DejaVu Sans","font.size":10,"axes.labelsize":9,
-                         "text.color":INK,"axes.labelcolor":MUTED,"axes.edgecolor":"#b3c3d0",
-                         "xtick.color":MUTED,"ytick.color":MUTED,"xtick.labelsize":8.5,
-                         "ytick.labelsize":8.5,"legend.frameon":False,"legend.fontsize":9}):
+    with mpl.rc_context({"font.family":"DejaVu Sans","font.size":9.5,"axes.labelsize":9,
+                         "text.color":INK,"axes.labelcolor":INK,"axes.edgecolor":"#333333",
+                         "axes.linewidth":0.8,"xtick.color":"#333333","ytick.color":"#333333",
+                         "xtick.labelsize":8.5,"ytick.labelsize":8.5,"legend.frameon":True,
+                         "legend.facecolor":"white","legend.edgecolor":"#cccccc",
+                         "legend.framealpha":0.92,"legend.fontsize":8.5}):
         for plot,name in zip((validation,inversion,forecast,design,polymer,layers),FILES,strict=True):
             fig = plot(data)
             path = directory/name
